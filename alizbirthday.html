@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Sis!</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+            text-align:center;
+            padding:40px;
+            color:white;
+        }
+
+        h1{
+            font-size:50px;
+        }
+
+        img{
+            width:250px;
+            border-radius:20px;
+            margin:20px;
+        }
+
+        button{
+            background:white;
+            color:#ff4d6d;
+            border:none;
+            padding:15px 25px;
+            font-size:18px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        #message{
+            display:none;
+            margin-top:25px;
+            font-size:24px;
+            font-weight:bold;
+        }
+.page{
+    display:none;
+    opacity:0;
+    transition:opacity 0.8s ease;
+}
+
+.page.active{
+    display:block;
+    opacity:1;
+}
+
+button{
+    background:#ffffff;
+    color:#ff4d6d;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    margin-top:30px;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+button:hover{
+    transform:scale(1.08);
+    background:#ffe5ec;
+}
+img{
+    width:280px;
+    margin:20px;
+    padding:10px;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+    transition:.4s;
+}
+img:hover{
+    transform:rotate(-2deg) scale(1.05);
+}
+#intro{
+
+    text-align:center;
+
+    padding-top:120px;
+
+}
+    </style>
+</head>
+
+<body>
+
+<div id="intro">
+
+    <h1>💝</h1>
+
+    <h2>A Little Surprise...</h2>
+
+    <p>
+        I made something special just for you.
+        <br><br>
+        Click the button below ❤️
+    </p>
+
+    <button onclick="startStory()">
+        🎁 Open My Gift
+    </button>
+
+</div>
+
+<div class="page">
+
+    <h1>🎂 Happy Birthday, My Dear Sister! 🎂</h1>
+
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+
+    <p>
+        Happy Birthday to the most amazing little sister!
+        Watching you grow has been one of the greatest joys of my life.
+        No matter how much time passes, you'll always be my little sister.
+    </p>
+
+    <button onclick="nextPage()">Next ➜</button>
+
+</div>
+
+
+<div class="page">
+
+    <h1>💕 Beautiful Memories 💕</h1>
+
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+
+    <p>
+        Every picture reminds me of a beautiful memory.
+        We've laughed, cried, and grown together,
+        and I'll always treasure every moment.
+    </p>
+
+    <button onclick="nextPage()">Next ➜</button>
+
+</div>
+
+
+<div class="page">
+
+    <h1>🌸 My Wishes For You 🌸</h1>
+
+    <img src="photo5.jpg">
+
+    <p>
+        May your life always be filled with happiness,
+        love, success, and countless reasons to smile.
+        Never stop believing in yourself.
+    </p>
+
+    <button onclick="nextPage()">Next ➜</button>
+
+</div>
+
+
+<div class="page">
+
+    <h1>❤️ One Last Thing... ❤️</h1>
+
+    <img src="photo6.jpg">
+
+    <p>
+        No matter how old you become,
+        you'll always be my little sister.
+
+        Happy Birthday!
+
+        Love,
+        Your Big Sister ❤️
+    </p>
+
+    <button onclick="celebrate()">Celebrate 🎉</button>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+
+let currentPage = 0;
+
+const intro = document.getElementById("intro");
+
+const pages = document.querySelectorAll(".page");
+
+function startStory(){
+
+    intro.style.display="none";
+
+    pages[0].classList.add("active");
+
+}
+
+function nextPage(){
+
+    pages[currentPage].classList.remove("active");
+
+    currentPage++;
+
+    pages[currentPage].classList.add("active");
+
+}
+
+function celebrate(){
+
+    confetti({
+        particleCount:250,
+        spread:180,
+        origin:{y:0.6}
+    });
+
+}
+
+
+</script>
+
+</body>
+</html>
